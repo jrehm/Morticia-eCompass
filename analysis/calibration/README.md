@@ -101,6 +101,11 @@ system. Check InfluxDB, check the plugin config, check the path mapping.
 
 ---
 
+### Export and script notes (from morticia-project TODO, 2026-12-27)
+
+- **Prefer raw exports for scripted analysis**; `*-cleaned.csv` are Jeff's Excel working copies (1-dp rounding, date-stripped timestamps, and in the 09-02 file a 26-row 0/360 unwrap on `HDGmF`/`HDGt`). Sail-config tags (`Main`, `Headsail`, `Dagger`) exist only there — a timestamp-keyed side file would let both workflows share them
+- **Method notes** (full list in `analysis/calibration/README.md`): find sessions by `navigation.position` displacement, never `speedOverGround`; filter GPS rows on `SATS >= 6` after `ffill(limit=3)`; forward-fill `ETEMP` before joining
+
 ## Document index
 
 | document | covers | status |
